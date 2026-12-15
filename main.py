@@ -1,31 +1,88 @@
 import os
 from tabulate import tabulate
-from scanner import scan_folder   
-from storage import save_to_json  
-from playlist import create_m3u
 
-def main():
+from mp3_scanner import i18n
+from mp3_scanner.i18n import _
+from mp3_scanner.scanner import scan_folder
+from mp3_scanner.storage import save_to_json
+from mp3_scanner.playlist import create_m3u
+
+
+def show_menu(title, options, exit_key="menu_exit"):
+    """Print a menu as a single tabulate table."""
+    rows = [[i + 1, _(key)] for i, key in enumerate(options)]
+    rows.append([0, _(exit_key)])
+    table = tabulate(
+        rows,
+        headers=[_("menu_col_num"), _("menu_col_item")],
+        tablefmt="rounded_grid",
+    )
+    print(f"\n{title}\n{table}")
+
+
+def ask():
+    """Read a single input line and return it stripped."""
+    return input("> ").strip()
+
+
+def choose_language():
+    """Show the language submenu and apply the choice."""
+    options = ["menu_en", "menu_uk"]
+    show_menu(_("choose_language"), options, exit_key="menu_back")
+    choice = ask()
+    if choice == "1":
+        i18n.set_lang("en")
+    elif choice == "2":
+        i18n.set_lang("uk")
+
+
+def scan_and_show():
+    """Ask for a folder, scan it, save results, and print a table."""
     while True:
-        folder = input("Enter path to folder you want to scan: ")
+        folder = ask(_("enter_folder"))
         if os.path.isdir(folder):
             break
-        else:
-            print("Folder not found")
+        print(_("folder_not_found"))
 
-
-    print("Scan in progress")
-
+    print(_("scan_in_progress"))
     my_tracks = scan_folder(folder)
 
-    if my_tracks:
-        print(f"Finded - {len(my_tracks)}")
+    if not my_tracks:
+        print(_("mp3_not_found"))
+        return
 
-        save_to_json(my_tracks)
-        create_m3u(my_tracks)
+    print(_("found_tracks", count=len(my_tracks)))
+    save_to_json(my_tracks)
+    create_m3u(my_tracks)
 
-        print(tabulate(my_tracks, headers="keys", tablefmt="grid"))
-    else:
-        print("Mp3 file not found")
+    keys = list(my_tracks[0].keys())
+    headers = [_("header_" + k) for k in keys]
+    rows = [[track[k] for k in keys] for track in my_tracks]
+    print(tabulate(rows, headers=headers, tablefmt="grid"))
+
+
+def main_menu():
+    """Main menu loop."""
+    options = ["menu_continue", "menu_change_lang"]
+    while True:
+        show_menu(_("menu_title"), options)
+        choice = ask()
+
+        if choice == "1":
+            scan_and_show()
+        elif choice == "2":
+            choose_language()
+        elif choice == "0":
+            print(_("menu_bye"))
+            break
+        else:
+            print(_("menu_invalid"))
+
+
+def main():
+    """Entry point. Starts in English by default."""
+    i18n.init("en")
+    main_menu()
 
 
 if __name__ == "__main__":
