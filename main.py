@@ -20,9 +20,9 @@ def show_menu(title, options, exit_key="menu_exit"):
     print(f"\n{title}\n{table}")
 
 
-def ask():
+def ask(prompt="> "):
     """Read a single input line and return it stripped."""
-    return input("> ").strip()
+    return input(prompt).strip()
 
 
 def choose_language():
@@ -58,7 +58,7 @@ def scan_and_show():
     keys = list(my_tracks[0].keys())
     headers = [_("header_" + k) for k in keys]
     rows = [[track[k] for k in keys] for track in my_tracks]
-    print(tabulate(rows, headers=headers, tablefmt="grid"))
+    print(tabulate(rows, headers=headers, tablefmt="rounded_grid"))
 
 
 def main_menu():
