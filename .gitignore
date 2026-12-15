@@ -1,2 +1,22 @@
+# Python virtual environment
 venv/
+.venv/
+env/
+
+# Python cache and compiled files
 __pycache__/
+*.py[cod]
+*$py.class
+
+# Files generated while the application runs
+settings.json          # saved user language selection
+tracks.json            # folder scan result
+my_playlist.m3u        # generated playlist
+
+# IDE / editor settings
+.vscode/
+.idea/
+
+# System files (macOS / Windows)
+.DS_Store
+Thumbs.db
