@@ -24,5 +24,12 @@
   "unknown_artist": "Невідомий виконавець",
   "header_Title": "Назва",
   "header_Artist": "Виконавець",
-  "header_Path": "Шлях"
+  "header_Path": "Шлях",
+  "login_prompt": "Логін: ",
+  "password_prompt": "Пароль: ",
+  "login_failed": "Помилка входу",
+  "login_title": "Вхід",
+  "menu_login": "Увійти",
+  "form_status": "Статус",
+  "login_ok": "Вхід успішний"
 }

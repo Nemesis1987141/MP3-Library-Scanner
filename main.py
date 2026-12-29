@@ -1,11 +1,13 @@
 import os
 from tabulate import tabulate
 
+from login import login
 from mp3_scanner import i18n
 from mp3_scanner.i18n import _
 from mp3_scanner.scanner import scan_folder
 from mp3_scanner.storage import save_to_json
 from mp3_scanner.playlist import create_m3u
+
 
 
 def show_menu(title, options, exit_key="menu_exit"):
@@ -18,6 +20,11 @@ def show_menu(title, options, exit_key="menu_exit"):
         tablefmt="rounded_grid",
     )
     print(f"\n{title}\n{table}")
+
+
+def show_form(rows):
+    """Print a list of rows as a single rounded table."""
+    print("\n" + tabulate(rows, tablefmt="rounded_grid"))
 
 
 def ask(prompt="> "):
@@ -61,6 +68,38 @@ def scan_and_show():
     print(tabulate(rows, headers=headers, tablefmt="rounded_grid"))
 
 
+def login_form():
+    """Show the sign-in menu and ask for credentials.
+
+    Returns True if the user signed in successfully, False if the
+    user chose to exit.
+    """
+    while True:
+        show_menu(_("login_title"), ["menu_login"], exit_key="menu_exit")
+        choice = ask()
+
+        if choice == "1":
+            show_form([
+                [_("login_prompt").rstrip(": "), "—"],
+                [_("password_prompt").rstrip(": "), "—"],
+            ])
+            user_name = ask(_("login_prompt"))
+            password = ask(_("password_prompt"))
+
+            ok = login(user_name, password)
+            show_form([
+                [_("login_prompt").rstrip(": "), user_name],
+                [_("password_prompt").rstrip(": "), "*" * len(password)],
+                [_("form_status"), _("login_ok") if ok else _("login_failed")],
+            ])
+            if ok:
+                return True
+        elif choice == "0":
+            return False
+        else:
+            print(_("menu_invalid"))
+
+
 def main_menu():
     """Main menu loop."""
     options = ["menu_continue", "menu_change_lang"]
@@ -82,6 +121,9 @@ def main_menu():
 def main():
     """Entry point. Starts in English by default."""
     i18n.init("en")
+    choose_language()
+    if not login_form():
+        return
     main_menu()
 
 

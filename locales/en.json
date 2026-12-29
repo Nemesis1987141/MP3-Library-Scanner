@@ -24,5 +24,12 @@
   "unknown_artist": "Unknown artist",
   "header_Title": "Title",
   "header_Artist": "Artist",
-  "header_Path": "Path"
+  "header_Path": "Path",
+  "login_prompt": "Login: ",
+  "password_prompt": "Password: ",
+  "login_failed": "Login failed",
+  "login_title": "Sign in",
+  "menu_login": "Sign in",
+  "form_status": "Status",
+  "login_ok": "Login successful"
 }

@@ -1,0 +1,10 @@
+{
+    "users": [
+        {
+            "user_name": "Nemesis",
+            "role": "admin",
+            "password_hash": "cbfc4f4b3cc36492333ac40f3b8272e45213552d21815fd734579b6deb1b13f5",
+            "salt": "fb95e0e969df4709702e2f5e6fedf983"
+        }
+    ]
+}

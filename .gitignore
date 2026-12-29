@@ -12,6 +12,7 @@ __pycache__/
 settings.json          # saved user language selection
 tracks.json            # folder scan result
 my_playlist.m3u        # generated playlist
+data/users.json        # user accounts and password hashes
 
 # IDE / editor settings
 .vscode/
